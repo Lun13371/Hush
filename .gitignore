@@ -1,0 +1,27 @@
+# .NET build output
+bin/
+obj/
+# launcher/src/bin is Cargo source (seticon), не сборка
+!launcher/src/bin/
+!launcher/src/bin/**
+
+# Rust build output
+launcher/target/
+
+# Built release artifacts
+release/
+launcher/release/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
+# Node
+node_modules/
+
+# OS
+Thumbs.db
+desktop.ini
