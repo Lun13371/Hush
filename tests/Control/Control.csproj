@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="BridgeTest.cs" />
+    <Compile Include="Fakes.cs" />
+    <Compile Include="../../Sources.cs" Link="Sources.cs" />
+    <Compile Include="../../WebBridge.cs" Link="WebBridge.cs" />
+    <Compile Include="../../ChromeSetup.cs" Link="ChromeSetup.cs" />
+    <EmbeddedResource Include="../../Chrome\*.js;../../Chrome\manifest.json" LogicalName="Chrome.%(Filename)%(Extension)" />
+    <Compile Include="../../Controller.cs" Link="Controller.cs" />
+    <Compile Include="../../Ducking.cs" Link="Ducking.cs" />
+    <Compile Include="../../Settings.cs" Link="Settings.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="../../Assets/Cover.png" Link="Assets/Cover.png" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+</Project>
