@@ -1,0 +1,17 @@
+<Window x:Class="Hush.Flyout" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:local="clr-namespace:Hush" Title="Hush" Width="365" Height="Auto" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ShowInTaskbar="False" Topmost="True" ResizeMode="NoResize" Language="ru-RU">
+ <Border CornerRadius="12" Background="{DynamicResource ApplicationBackgroundBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Padding="18,16">
+  <Grid>
+   <StackPanel x:Name="Full">
+    <local:Player x:Name="SmallPlayer"/>
+    <Separator Margin="0,10"/>
+    <DockPanel><ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding Options.Enabled,Mode=TwoWay}" AutomationProperties.Name="Автоприглушение"/><TextBlock Text="Автоприглушение" VerticalAlignment="Center"/></DockPanel>
+    <TextBlock Text="{Binding State}" Style="{StaticResource Small}"/>
+    <Grid Margin="0,14,0,0"><ui:Button Click="Open" Content="Открыть Hush"/><ui:Button Click="Exit" Content="Выход" HorizontalAlignment="Right"/></Grid>
+   </StackPanel>
+   <DockPanel x:Name="Toast" Visibility="Collapsed">
+    <Image Source="{Binding Art}" Width="55" Height="55" Margin="0,0,14,0"/>
+    <StackPanel VerticalAlignment="Center"><TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/><TextBlock Text="{Binding Artist}" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" Opacity="0.7"/></StackPanel>
+   </DockPanel>
+  </Grid>
+ </Border>
+</Window>

@@ -1,0 +1,122 @@
+<ui:FluentWindow x:Class="Hush.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:local="clr-namespace:Hush" Title="Hush" Icon="/Assets/Hush.ico" Width="970" Height="695" MinWidth="820" MinHeight="490" WindowStartupLocation="CenterScreen" ExtendsContentIntoTitleBar="True" WindowBackdropType="Mica" Language="ru-RU">
+ <DockPanel>
+  <ui:TitleBar Title="Hush" Icon="{ui:ImageIcon 'pack://application:,,,/Assets/Hush.ico'}" DockPanel.Dock="Top"/>
+  <DockPanel DockPanel.Dock="Left" Width="213" Margin="10,24,10,14">
+   <RadioButton DockPanel.Dock="Bottom" Content="Настройки" Tag="&#xE713;" Style="{StaticResource Nav}" Checked="Navigate"/>
+   <StackPanel>
+    <RadioButton x:Name="HomeNav" Content="Главная" Tag="&#xE80F;" Style="{StaticResource Nav}" Checked="Navigate"/>
+    <RadioButton x:Name="DuckNav" Content="Приглушение" Tag="&#xE767;" Style="{StaticResource Nav}" Checked="Navigate"/>
+    <RadioButton x:Name="KeysNav" Content="Горячие клавиши" Tag="&#xE765;" Style="{StaticResource Nav}" Checked="Navigate"/>
+    <RadioButton x:Name="ChromeNav" Content="Расширение Chrome" Tag="&#xEA86;" Style="{StaticResource Nav}" Checked="Navigate"/>
+   </StackPanel>
+  </DockPanel>
+  <DockPanel Margin="12,18,14,0" MaxWidth="925">
+   <TextBlock DockPanel.Dock="Top" x:Name="Heading" FontSize="28" FontWeight="SemiBold" Margin="0,0,0,18"/>
+   <TextBlock DockPanel.Dock="Top" Text="{Binding Notice}" FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="635" HorizontalAlignment="Left">
+    <TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="Margin" Value="0,0,0,12"/><Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers></Style></TextBlock.Style>
+   </TextBlock>
+   <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,16,24">
+    <Grid>
+     <StackPanel x:Name="Home">
+      <Border Style="{StaticResource Panel}"><DockPanel>
+       <ComboBox DockPanel.Dock="Right" Width="266" SelectedIndex="{Binding Options.MusicSource,Mode=TwoWay}" AutomationProperties.Name="Источник музыки">
+        <ComboBoxItem>Spotify — приложение</ComboBoxItem><ComboBoxItem>Яндекс Музыка — приложение</ComboBoxItem><ComboBoxItem>Spotify — Chrome</ComboBoxItem><ComboBoxItem>Яндекс Музыка — Chrome</ComboBoxItem>
+       </ComboBox>
+       <TextBlock Text="Источник музыки" VerticalAlignment="Center"/>
+      </DockPanel></Border>
+      <Border Style="{StaticResource Panel}" Visibility="{Binding IsWeb,Converter={StaticResource VisibleWhen}}"><DockPanel>
+       <ui:Button Click="GoChrome" Content="Настроить Chrome" DockPanel.Dock="Right"/>
+       <TextBlock Text="{Binding ChromeStatus}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,8,0"/>
+      </DockPanel></Border>
+      <Border Style="{StaticResource Panel}" Padding="22,20,22,14"><local:Player/></Border>
+      <TextBlock Style="{StaticResource Section}" Text="Звук в Chrome"/>
+      <Border Style="{StaticResource Panel}"><DockPanel>
+       <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding Options.Enabled,Mode=TwoWay}" AutomationProperties.Name="Автоприглушение" VerticalAlignment="Center"/>
+       <TextBlock Style="{StaticResource Glyph}" Text="&#xE9D9;" Margin="0,0,15,0"/>
+       <StackPanel VerticalAlignment="Center"><TextBlock Text="Автоприглушение"/><TextBlock Text="{Binding State}" Style="{StaticResource Small}"/></StackPanel>
+      </DockPanel></Border>
+      <Border Style="{StaticResource Panel}"><StackPanel>
+       <DockPanel><TextBlock Text="{Binding Options.Amount, StringFormat={}{0}%}" FontWeight="SemiBold" DockPanel.Dock="Right"/><TextBlock Text="Оставлять от громкости музыки"/></DockPanel>
+       <Slider Margin="0,6,0,0" Maximum="100" IsSnapToTickEnabled="True" Value="{Binding Options.Amount,Mode=TwoWay}" AutomationProperties.Name="Доля громкости"/>
+       <TextBlock Style="{StaticResource Small}" Text="Действует в режиме «Приглушить». Например, 20% от громкости 80% — это 16%."/>
+      </StackPanel></Border>
+      <Grid Margin="0,12,0,0"><ui:Button Click="GoDuck" Content="Настроить эффект"/><ui:Button Click="Test" Content="{Binding TestText}" HorizontalAlignment="Right"/></Grid>
+     </StackPanel>
+     <StackPanel x:Name="Duck" Visibility="Collapsed">
+      <Border Style="{StaticResource Panel}"><DockPanel>
+       <ComboBox DockPanel.Dock="Right" Width="174" SelectedIndex="{Binding Options.Mode, Mode=TwoWay}" AutomationProperties.Name="Режим работы"><ComboBoxItem>Приглушить</ComboBoxItem><ComboBoxItem>Пауза</ComboBoxItem><ComboBoxItem>Без звука</ComboBoxItem></ComboBox>
+       <StackPanel VerticalAlignment="Center"><TextBlock Text="При воспроизведении в Chrome"/><TextBlock Text="После остановки видео музыка вернётся." Style="{StaticResource Small}"/></StackPanel>
+      </DockPanel></Border>
+      <Border Style="{StaticResource Panel}"><StackPanel>
+       <Grid Height="85" Margin="0,3,0,10">
+        <Viewbox Stretch="Fill"><Canvas Width="500" Height="88">
+         <Line X2="500" Y1="9" Y2="9" Stroke="{DynamicResource TextFillColorSecondaryBrush}" Opacity="0.34" StrokeDashArray="5 5"/>
+         <Path x:Name="Shade" Fill="{DynamicResource AccentFillColorDefaultBrush}" Opacity="0.11"/>
+         <Path x:Name="Curve" Stroke="{DynamicResource AccentFillColorDefaultBrush}" StrokeThickness="2.5"/>
+        </Canvas></Viewbox>
+       </Grid>
+       <StackPanel x:Name="Sliders"/>
+      </StackPanel></Border>
+      <Border Style="{StaticResource Panel}"><DockPanel>
+       <ComboBox IsEnabled="{Binding IsDesktop}" DockPanel.Dock="Right" Width="174" SelectedIndex="{Binding Options.Detection, Mode=TwoWay}" AutomationProperties.Name="Обнаружение Chrome"><ComboBoxItem>Гибридный</ComboBoxItem><ComboBoxItem>Медиасессия</ComboBoxItem><ComboBoxItem>Только звук</ComboBoxItem></ComboBox>
+       <StackPanel Margin="0,0,14,0"><TextBlock Text="Обнаружение видео"/><TextBlock Text="Для приложений: медиасессия или звук Chrome. Для веб-плееров нужны вкладки Chrome и расширение Hush." Style="{StaticResource Small}"/></StackPanel>
+      </DockPanel></Border>
+      <ui:Button Click="Test" Appearance="Primary" Content="{Binding TestText}" Margin="0,10,0,0"/>
+     </StackPanel>
+     <StackPanel x:Name="Keys" Visibility="Collapsed">
+      <Border Style="{StaticResource Panel}"><DockPanel>
+       <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding Options.KeysEnabled,Mode=TwoWay}" AutomationProperties.Name="Глобальные клавиши"/>
+       <StackPanel><TextBlock Text="Глобальные сочетания"/><TextBlock Text="Нажмите на сочетание и введите новое. Esc — отмена, Delete — убрать." Style="{StaticResource Small}"/></StackPanel>
+      </DockPanel></Border>
+      <StackPanel x:Name="KeyRows" IsEnabled="{Binding Options.KeysEnabled}"/>
+      <ui:Button Content="Восстановить стандартные" Margin="0,10,0,0" Click="Reset"/>
+     </StackPanel>
+     <StackPanel x:Name="ChromePage" Visibility="Collapsed">
+      <Border Style="{StaticResource Panel}" Padding="22,20,22,18">
+       <StackPanel>
+        <TextBlock Text="Spotify и Яндекс Музыка" FontSize="20" FontWeight="SemiBold"/>
+        <TextBlock Text="Hush управляет музыкальной вкладкой отдельно от видео. Для настольных плееров расширение не нужно." Style="{StaticResource Small}"/>
+        <ui:Button Click="InstallChrome" Appearance="Primary" Margin="0,16,0,6" Content="Установить в Chrome"/>
+        <TextBlock x:Name="SetupHint" Style="{StaticResource Small}" Text="Hush скопирует путь к папке и откроет chrome://extensions/ в Google Chrome."/>
+       </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Panel}">
+       <StackPanel>
+        <TextBlock Text="1. Включите «Режим разработчика»" FontWeight="SemiBold"/>
+        <TextBlock Style="{StaticResource Small}" Text="Переключатель находится справа вверху на странице расширений Chrome."/>
+        <TextBlock Text="2. Нажмите «Загрузить распакованное расширение»" TextWrapping="Wrap" Style="{StaticResource Section}"/>
+        <TextBlock Style="{StaticResource Small}" Text="Вставьте путь в поле «Папка» (Ctrl+V) и подтвердите выбор. Не удаляйте эту папку после установки."/>
+        <TextBox x:Name="ExtensionPath" IsReadOnly="True" Margin="0,8,0,0" AutomationProperties.Name="Папка расширения"/>
+        <TextBlock Text="3. Обновите вкладку плеера" Style="{StaticResource Section}"/>
+        <TextBlock Style="{StaticResource Small}" Text="Откройте open.spotify.com или music.yandex.ru, нажмите Ctrl+R и включите трек. На главной выберите тот же плеер с пометкой «Chrome»."/>
+       </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Panel}"><StackPanel>
+        <DockPanel><ui:Button DockPanel.Dock="Right" Click="GoHome" Content="На главную"/>
+         <TextBlock Text="{Binding ChromeStatus}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0"/></DockPanel>
+        <TextBlock Style="{StaticResource Small}" Text="Нет связи? Проверьте, что Hush включён в том же профиле Chrome, где играет музыка. После обновления расширения нажмите ↻ на его карточке и перезагрузите плеер."/>
+       </StackPanel>
+      </Border>
+     </StackPanel>
+     <StackPanel x:Name="Prefs" Visibility="Collapsed">
+      <Border Style="{StaticResource Panel}"><DockPanel>
+       <ui:ToggleSwitch x:Name="Startup" DockPanel.Dock="Right" Click="StartupClick" AutomationProperties.Name="Запускать при входе в Windows"/>
+       <StackPanel><TextBlock Text="Запускать при входе в Windows"/><TextBlock Style="{StaticResource Small}" Text="В фоне, без открытия главного окна."/></StackPanel>
+      </DockPanel></Border>
+      <Border Style="{StaticResource Panel}"><DockPanel>
+       <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding Options.Osd,Mode=TwoWay}" AutomationProperties.Name="Уведомления"/>
+       <StackPanel><TextBlock Text="Показывать смену трека"/><TextBlock Style="{StaticResource Small}" Text="Короткое уведомление с обложкой в углу экрана."/></StackPanel>
+      </DockPanel></Border>
+      <Border Style="{StaticResource Panel}"><StackPanel x:Name="StepPanel"/></Border>
+      <TextBlock Text="О приложении" Style="{StaticResource Section}"/>
+      <Border Style="{StaticResource Panel}"><DockPanel>
+       <Image Source="/Assets/Hush.ico" Width="46" Height="46" Margin="0,0,18,0"/>
+       <StackPanel><TextBlock Text="Hush 1.1.0" FontWeight="SemiBold"/><TextBlock Text="Spotify и Яндекс Музыка: приложение или веб-плеер в Chrome. Для веб-плееров установите расширение Hush из папки Chrome. Закрытие окна оставляет Hush в трее." Style="{StaticResource Small}"/></StackPanel>
+      </DockPanel></Border>
+      <ui:Button Content="Выйти из Hush" Click="ExitClick" Margin="0,12,0,0"/>
+     </StackPanel>
+    </Grid>
+   </ScrollViewer>
+  </DockPanel>
+ </DockPanel>
+</ui:FluentWindow>
