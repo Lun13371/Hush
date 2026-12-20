@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Hush — музыкальные вкладки",
+  "version": "1.1.0",
+  "minimum_chrome_version": "120",
+  "description": "Связь Hush с плеерами Spotify и Яндекс Музыки в Chrome.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApJScR0X+4UQMfnRyGEjfTBgFppnrw9XNGHa4PFCbrliLV6DtxR9v8fZhZUz5/jM4JMRgw6hPxvRVmZRBnDKo56t+ia7N4+zLS8s/KzDFChOTsGqkW8ut68HQ8UGpuGq7CL2VVT58D70B5nzkdMSv2zobRH3msanxw/izHw86i5uRJYgesDKXzqdfFqwYf7Qu4gqs3k0tDOyADzUiCw8VgJGObr5Zr0DtqvHr5j5MoX4hs5UVm/LGQ8xlnN40OFzVXhiz/lyv3lPguHEbGTAEG8c8vUT2xfotKZmDK4jMsXNIdKjtZYs1IoJRc/DD6uj8WXh26pM66uqjsy3+8dhSOwIDAQAB",
+  "permissions": ["alarms"],
+  "host_permissions": ["http://127.0.0.1:39761/*", "https://open.spotify.com/*", "https://music.yandex.ru/*", "https://music.yandex.com/*", "https://music.yandex.kz/*", "https://music.yandex.by/*"],
+  "background": {"service_worker": "worker.js"},
+  "content_scripts": [
+    {
+      "matches": ["https://open.spotify.com/*", "https://music.yandex.ru/*", "https://music.yandex.com/*", "https://music.yandex.kz/*", "https://music.yandex.by/*"],
+      "js": ["player.js"], "world": "MAIN", "run_at": "document_start"
+    },
+    {
+      "matches": ["https://open.spotify.com/*", "https://music.yandex.ru/*", "https://music.yandex.com/*", "https://music.yandex.kz/*", "https://music.yandex.by/*"],
+      "js": ["relay.js"], "run_at": "document_start"
+    }
+  ]
+}
